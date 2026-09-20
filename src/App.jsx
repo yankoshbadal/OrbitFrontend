@@ -12,11 +12,14 @@ import Connections from './pages/Connections'
 import Profile from './pages/Profile'
 import UserProfile from './pages/UserProfile'
 import Settings from './pages/Settings'
+import { Provider } from 'react-redux';
+import store from './utils/store';
 
 function App() {
 
   return (
     <>
+    <Provider store={store}>
     <BrowserRouter>
      <Routes>
         <Route path="/" element={<Login />} />
@@ -33,6 +36,7 @@ function App() {
         <Route path="/settings" element={<Settings />} />
       </Routes>
     </BrowserRouter>
+    </Provider>
     </>
   )
 }

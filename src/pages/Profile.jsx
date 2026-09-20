@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Sidebar } from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
 import MobileNav from "../components/layout/MobileNav";
@@ -7,6 +7,9 @@ import ProfileOverview from "../components/profile/ProfileOverview";
 import ProfilePosts from "../components/profile/ProfilePosts";
 import EditProfileDialog from "../components/profile/EditProfileDialog";
 import ProfilePostDialog from "../components/profile/ProfilePostDialog";
+import axios from "axios";
+import { useDispatch } from "react-redux";
+import {addUser} from '../utils/userSlice';
 
 const initialProfile = {
   name: "Yankosh", age: 22, program: "B.Tech · Information Technology · 4th year", campus: "GGV", from: "India", height: "5'6\"", lookingFor: "Dating",
@@ -30,6 +33,25 @@ const Profile = () => {
   const updatePost = (id, caption) => setPosts((current) => current.map((post) => post.id === id ? { ...post, caption } : post));
   const deleteComment = (postId, commentId) => setPosts((current) => current.map((post) => post.id === postId ? { ...post, comments: post.comments.filter((comment) => comment.id !== commentId) } : post));
   const selectedPost = posts.find((post) => post.id === selectedPostId);
+
+  const dispatch = useDispatch();
+
+  const fetchUser = async() => {
+    try {
+      const res = await axios.get("http://localhost:3000/profile", {withCredentials: true});
+      dispatch(addUser(res.data)); // save res.data in store userSlice
+      console.log("User response:", res.data);
+
+      if (!res.data.success) {
+        console.log(res.data.message);
+        //alert("Token not found, Login please")
+      }
+    } catch (error) {
+      //alert("Something went wrong");
+      console.log("Something went wrong:", error.response?.data);
+    }
+  };
+  useEffect(()=>{fetchUser()},[]);
 
   return (
     <div className="min-h-screen bg-[#1e1d1b] font-[Inter] text-[#eee9e2]">

@@ -3,13 +3,13 @@ import React from "react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-
 const LoginForm = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     try {
       const res = await axios.post(
         "http://localhost:3000/login",
@@ -24,9 +24,10 @@ const LoginForm = () => {
       console.log("Login response:", res.data);
 
       if (res.data.success) {
-      navigate("/profile");
-    }
+        navigate("/profile");
+      }
     } catch (error) {
+      alert("Login failed: Check your credentials");
       console.log("Login failed:", error.response?.data);
     }
   };
@@ -70,7 +71,7 @@ const LoginForm = () => {
           "
         />
         <input
-          type="email"
+          type="password"
           placeholder="Password"
           required
           value={password}
@@ -94,7 +95,6 @@ const LoginForm = () => {
         {/* Button */}
         <button
           type="submit"
-          onClick={handleSubmit}
           className="
             mt-2.5
             h-11
