@@ -1,11 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
-//import Slices
-import userReducer from './userSlice'
+import userReducer from "./userSlice";
+import appReducer from "./appSlice";
 
 const store = configureStore({
-    reducer:{
-        user: userReducer,
-    },
+  reducer: {
+    user: userReducer,
+    app: appReducer,
+  },
 });
 
 export default store;

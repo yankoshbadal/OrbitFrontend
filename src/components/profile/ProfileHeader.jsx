@@ -1,10 +1,12 @@
-import { Pencil, Settings } from "lucide-react";
+import { Pencil, Plus, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const ProfileHeader = ({ onEdit }) => (
+const ProfileHeader = ({ onEdit, onNewPost }) => (
   <header className="mb-5 flex items-end justify-between gap-4 sm:mb-6">
     <div>
-      <p className="text-[11px] font-bold tracking-[0.1em] text-[#c0ab91]">PROFILE</p>
+      <p className="text-[11px] font-bold tracking-[0.1em] text-[#c0ab91]">
+        PROFILE
+      </p>
       <h1 className="mt-1 font-[Space_Grotesk] text-3xl font-semibold tracking-tight text-[#f3eee7]">
         Your Orbit profile
       </h1>
@@ -17,6 +19,16 @@ const ProfileHeader = ({ onEdit }) => (
       >
         <Settings size={17} />
       </Link>
+      {onNewPost && (
+        <button
+          type="button"
+          onClick={onNewPost}
+          className="flex h-11 items-center gap-2 rounded-xl bg-[#df6e51] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#ec7d60]"
+        >
+          <Plus size={16} />
+          <span className="hidden sm:inline">New post</span>
+        </button>
+      )}
       <button
         type="button"
         onClick={onEdit}

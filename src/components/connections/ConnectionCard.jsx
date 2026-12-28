@@ -1,6 +1,7 @@
 import { Ban, Ellipsis, MessageCircle, UserMinus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import Avatar from "../common/Avatar";
 
 const ConnectionCard = ({ connection, onBlock, onRemove }) => {
   const isDate = connection.type === "date";
@@ -14,23 +15,33 @@ const ConnectionCard = ({ connection, onBlock, onRemove }) => {
   return (
     <article className="rounded-[20px] border border-[#45413c] bg-[#302d29] p-4 transition-colors hover:border-[#67574e] sm:p-5">
       <div className="flex items-start gap-3">
-        <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] text-base font-semibold text-[#292521]"
-          style={{ backgroundColor: connection.color }}
-        >
-          {connection.initials}
-        </span>
+        <Link to={`/profile/${connection.id}`} className="shrink-0">
+          <Avatar
+            src={connection.avatarUrl}
+            name={connection.name}
+            color={connection.color}
+            sizeClass="h-12 w-12"
+            roundedClass="rounded-[15px]"
+            textClass="text-base font-semibold text-[#292521]"
+          />
+        </Link>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="truncate text-base font-semibold text-[#f0ebe4]">
-              {connection.name}, {connection.age}
-            </h2>
+            <Link
+              to={`/profile/${connection.id}`}
+              className="truncate text-base font-semibold text-[#f0ebe4] hover:opacity-90"
+            >
+              {connection.name}
+              {connection.age ? `, ${connection.age}` : ""}
+            </Link>
             <div className="relative flex shrink-0 items-center gap-1">
-              <span className={`rounded-md px-2 py-1 text-[9px] font-bold tracking-[0.08em] ${
-                isDate
-                  ? "bg-[#5a3c30] text-[#ef9a82]"
-                  : "bg-[#354b45] text-[#a5d0bc]"
-              }`}>
+              <span
+                className={`rounded-md px-2 py-1 text-[9px] font-bold tracking-[0.08em] ${
+                  isDate
+                    ? "bg-[#5a3c30] text-[#ef9a82]"
+                    : "bg-[#354b45] text-[#a5d0bc]"
+                }`}
+              >
                 {isDate ? "DATE" : "FRIEND"}
               </span>
               <button
@@ -62,8 +73,12 @@ const ConnectionCard = ({ connection, onBlock, onRemove }) => {
               )}
             </div>
           </div>
-          <p className="mt-0.5 text-xs text-[#c1a795]">{connection.program}</p>
-          <p className="mt-2 text-xs leading-5 text-[#b7aaa0]">{connection.note}</p>
+          <p className="mt-0.5 truncate text-xs text-[#c1a795]">
+            {connection.program}
+          </p>
+          <p className="mt-2 line-clamp-2 text-xs leading-5 text-[#b7aaa0]">
+            {connection.note}
+          </p>
         </div>
       </div>
       <div className="mt-4 flex items-center justify-between border-t border-[#45413c] pt-4">
@@ -71,7 +86,7 @@ const ConnectionCard = ({ connection, onBlock, onRemove }) => {
           Connected {connection.connectedAt}
         </span>
         <Link
-          to="/chats"
+          to={`/chats?user=${connection.id}`}
           className="flex h-9 items-center gap-1.5 rounded-lg bg-[#393631] px-3 text-xs font-semibold text-[#eee9e2] transition-colors hover:bg-[#493f39]"
         >
           <MessageCircle size={14} /> Message

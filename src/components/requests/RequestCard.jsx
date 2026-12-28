@@ -1,37 +1,62 @@
 import { CalendarHeart, Clock3, UserRoundPlus, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import Avatar from "../common/Avatar";
 
-const RequestCard = ({ request, type, onReject, onMakeFriend, onAcceptDate, onCancel }) => {
+const RequestCard = ({
+  request,
+  type,
+  onReject,
+  onMakeFriend,
+  onAcceptDate,
+  onCancel,
+}) => {
   const isReceived = type === "received";
 
   return (
     <article className="flex flex-col rounded-[20px] border border-[#45413c] bg-[#302d29] p-4 shadow-sm sm:p-5">
       <div className="flex items-start gap-3">
-        <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] text-base font-semibold text-[#292521]"
-          style={{ backgroundColor: request.color }}
-        >
-          {request.initials}
-        </span>
+        <Link to={`/profile/${request.id}`} className="shrink-0">
+          <Avatar
+            src={request.avatarUrl}
+            name={request.name}
+            color={request.color}
+            sizeClass="h-12 w-12"
+            roundedClass="rounded-[15px]"
+            textClass="text-base font-semibold text-[#292521]"
+          />
+        </Link>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
+            <Link to={`/profile/${request.id}`} className="min-w-0 hover:opacity-90">
               <h2 className="truncate text-base font-semibold text-[#f0ebe4]">
-                {request.name}, {request.age}
+                {request.name}
+                {request.age ? `, ${request.age}` : ""}
               </h2>
-              <p className="mt-0.5 text-xs text-[#c1a795]">{request.program}</p>
-            </div>
-            <time className="shrink-0 text-[10px] text-[#aaa39a]">{request.time}</time>
+              <p className="mt-0.5 truncate text-xs text-[#c1a795]">
+                {request.program}
+              </p>
+            </Link>
+            <time className="shrink-0 text-[10px] text-[#aaa39a]">
+              {request.time}
+            </time>
           </div>
-          <p className="mt-2 text-xs leading-5 text-[#b7aaa0]">{request.message}</p>
+          <p className="mt-2 text-xs leading-5 text-[#b7aaa0]">
+            {request.message}
+          </p>
           <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#c0ab91]">
-            {request.mutuals} mutual {request.mutuals === 1 ? "connection" : "connections"}
+            {request.mutuals} mutual{" "}
+            {request.mutuals === 1 ? "connection" : "connections"}
           </p>
         </div>
       </div>
 
-      <div className={`mt-4 grid gap-2 border-t border-[#45413c] pt-4 ${
-        isReceived && request.dateInvite ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2"
-      }`}>
+      <div
+        className={`mt-4 grid gap-2 border-t border-[#45413c] pt-4 ${
+          isReceived && request.dateInvite
+            ? "grid-cols-1 sm:grid-cols-3"
+            : "grid-cols-2"
+        }`}
+      >
         {isReceived ? (
           <>
             <button
